@@ -74,5 +74,12 @@ export const fr = {
       "league_lounge": "Salon de la Ligue"
     }
   },
-  "back": "Dos"
+  "back": "Dos",
+  "team_stats": "Statistiques de l'équipe",
+  "league_leaders": "Dirigeants de la Ligue",
+  "calendar": "Calendrier",
+  "power_rankings": "Classements de puissance",
+  "standings": "Classement",
+  "start_draft": "Démarrer le brouillon",
+  "invite_user": "Inviter un utilisateur"
 } as const

@@ -1,6 +1,13 @@
 export const en = {
-  back   : 'Back',
-  success: {
+  back          : 'Back',
+  calendar      : 'Calendar',
+  invite_user   : 'Invite User',
+  league_leaders: 'League Leaders',
+  power_rankings: 'Power Rankings',
+  standings     : 'Standings',
+  start_draft   : 'Start Draft',
+  team_stats    : 'Team Stats',
+  success       : {
     user_created  : 'User created',
     user_deleted  : 'User deleted',
     user_updated  : 'User updated',

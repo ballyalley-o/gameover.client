@@ -74,5 +74,12 @@ export const es = {
       "league_lounge": "Salón de la liga"
     }
   },
-  "back": "Atrás"
+  "back": "Atrás",
+  "team_stats": "Estadísticas del equipo",
+  "league_leaders": "Líderes de la liga",
+  "calendar": "Calendario",
+  "power_rankings": "Clasificaciones de poder",
+  "standings": "Clasificación",
+  "start_draft": "Iniciar borrador",
+  "invite_user": "Invitar usuario"
 } as const
