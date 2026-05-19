@@ -13,4 +13,7 @@ declare global {
       to       : string
       icon    ?: React.ReactNode
     }
+
+    declare type TeamConferenceType = 'all' | 'west' | 'east'
+    declare type TeamDivisionType   = "pacific" | "southwest" | "northwest" | "central" | "southeast" | "atlantic"
 }
