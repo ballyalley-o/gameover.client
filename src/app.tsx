@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom"
+import { NAV_DIR } from "config"
 import { Header } from "component/shared/header"
 import { Sidebar, SidebarBackButton } from "component/shared/sidebar"
-import { NAV_DIR } from "config"
 
 function App() {
 
