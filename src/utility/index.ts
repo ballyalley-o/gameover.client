@@ -1,4 +1,5 @@
 export * from './cn'
 export * from './combine'
+export * from './delay'
 export * from './transl'
 export * from './format-text'
