@@ -1,54 +1,17 @@
-import { Plus } from 'lucide-react'
-import { Card } from 'design/primitive'
+import { useState } from 'react'
+import { CONFERENCE } from 'config'
+import { Play, User } from 'lucide-react'
+import { Card, DataTable, CardDefault, Button, Tabs } from 'design/primitive'
+import { scoreTeams, stats, rankings, standings, teamStats, games, leaders, standingsColumns, statColumns } from 'mock'
 
-const scoreTeams = [
-  { abbr: 'OKC', score: 123, color: 'blue', mark: 'OKC' },
-  { abbr: 'SAS', score: 72, color: 'light', mark: 'SAS' },
-  { abbr: 'CHI', score: 133, color: 'red', mark: 'CHI' },
-  { abbr: 'LAL', score: 93, color: 'gold', mark: 'LAL', favorite: true },
-]
-
-const stats = [
-  { label: 'Record', value: '48-12', trend: 'W4', tone: 'up' },
-  { label: 'Power Ranking', value: '14', trend: '▲ 1', tone: 'up' },
-  { label: 'Points Per Game', value: '102.5', trend: '▼', tone: 'down' },
-  { label: 'Users', value: '4' },
-]
-
-const rankings = [
-  { team: 'Los Angeles Lakers', movement: '▲ 1', tone: 'up' },
-  { team: 'Utah Jazz' },
-  { team: 'Miami Heat', movement: '▼ 2', tone: 'down' },
-]
-
-const standings = [
-  { team: 'Detroit Pistons', wins: 51, losses: 9, owner: '@somedude', streak: 'W9', tone: 'up' },
-  { team: 'Los Angeles Lakers', wins: 48, losses: 12, owner: '@yourusername', streak: 'W4', tone: 'up' },
-  { team: 'Utah Jazz', wins: 46, losses: 13, owner: 'CPU', streak: 'L1', tone: 'down' },
-]
-
-const teamStats = [
-  { label: 'Points', rank: '(1st)', value: '132.0' },
-  { label: 'Allowed', rank: '(29th)', value: '112.14' },
-  { label: 'Rebounds', rank: '(29th)', value: '39.2' },
-  { label: 'Assists', rank: '(2nd)', value: '31.0' },
-]
-
-const games = [
-  { opponent: 'vs SAS', mark: 'SAS', meta: '72-93', result: 'W' },
-  { opponent: 'vs MEM', mark: 'MEM', meta: 'Arena', result: '14' },
-  { opponent: '@ CHI', mark: 'CHI', meta: 'Arena', result: '17' },
-  { opponent: '@ OKC', mark: 'OKC', meta: 'Arena', result: '18' },
-]
-
-const leaders = ['L.James 30.1', 'T.McGrady 29.7', 'K.Bryant 29.6', 'K.Bryant 29.6']
+import { DashboardCalendar } from './section'
 
 const TeamBadge = ({ mark, color = 'dark' }: { mark: string, color?: string }) => (
   <div className={`team-badge team-badge-${color}`}>{mark}</div>
 )
 
 function DashboardPage() {
-
+  const [conference, setConference] = useState('all')
   return (
     <div className={'dashboard-page'}>
       <section className={'score-strip'}>
@@ -77,18 +40,13 @@ function DashboardPage() {
         ))}
       </section>
 
-      {/* buttons in the middle */}
       <section className={'dashboard-actions'}>
-        <button className={'dashboard-primary-action'}>
-          <span>Start Draft</span>
-          <Plus aria-hidden={'true'} />
-        </button>
-        <button className={'dashboard-secondary-action'}>Invite Users</button>
+        <Button className={'button-1 '} label={'start_draft'} icon={<Play aria-hidden={true} />} />
+        <Button className={'button-2'} label={'invite_user'} icon={<User aria-hidden={true}/>}/>
       </section>
 
       <section className={'dashboard-content-grid'}>
-        <Card className={'power-panel'}>
-          <h2>Power Rankings</h2>
+        <CardDefault className={'power-panel'} title={'power_rankings'}>
           <div className={'dashboard-list'}>
             {rankings.map((item) => (
               <div key={item.team} className={'dashboard-list-row'}>
@@ -97,70 +55,31 @@ function DashboardPage() {
               </div>
             ))}
           </div>
-        </Card>
+        </CardDefault>
 
-        <Card className={'standings-panel'}>
+        <CardDefault className={'standings-panel'} title={'standings'}>
           <div className={'panel-header'}>
-            <h2>Standings</h2>
-            <div className={'panel-tabs'}>
-              <span className={'active'}>League</span>
-              <span>Western</span>
-              <span>Eastern</span>
-            </div>
+            <Tabs value={conference} onValueChange={setConference} items={CONFERENCE}/>
           </div>
           <div className={'standings-table'}>
-            {standings.map((team) => (
-              <div key={team.team} className={'standings-row'}>
-                <span>{team.team}</span>
-                <strong>{team.wins}</strong>
-                <strong>{team.losses}</strong>
-                <span>{team.owner}</span>
-                <strong className={`metric-trend metric-trend-${team.tone}`}>{team.streak}</strong>
-              </div>
-            ))}
+            <DataTable columns={standingsColumns} data={standings} showHeader={true} getRowKey={(team) => team.team} className={'standings-data-table'} />
           </div>
-        </Card>
+        </CardDefault>
 
         <div className={'dashboard-side-grid'}>
-          <Card className={'card'}>
-            <h2>Team Stats</h2>
+          <CardDefault className={'card'} title={'team_stats'}>
             <div className={'stat-table'}>
-              {teamStats.map((item) => (
-                <div key={item.label} className={'stat-row'}>
-                  <span>{item.label}</span>
-                  <strong>{item.rank}</strong>
-                  <span>{item.value}</span>
-                </div>
-              ))}
+              <DataTable columns={statColumns} data={teamStats} getRowKey={(item) => item.label} />
             </div>
-          </Card>
+          </CardDefault>
 
-          <Card className={'leader-panel'}>
-            <h2>League Leaders</h2>
+          <CardDefault className={'leader-panel'} title={'league_leaders'}>
             <div className={'stat-table'}>
-              {teamStats.map((item) => (
-                <div key={item.label} className={'stat-row'}>
-                  <span>{item.label}</span>
-                  <strong>{item.rank}</strong>
-                  <span>{item.value}</span>
-                </div>
-              ))}
+              <DataTable columns={statColumns} data={teamStats} getRowKey={(item) => item.label} />
             </div>
-          </Card>
+          </CardDefault>
 
-          <Card className={'calendar-panel'}>
-            <h2>Calendar</h2>
-            <div className={'game-card-row'}>
-              {games.map((game) => (
-                <div key={game.opponent} className={'game-card'}>
-                  <strong>{game.opponent}</strong>
-                  <TeamBadge mark={game.mark} />
-                  <small>{game.meta}</small>
-                  <span>{game.result}</span>
-                </div>
-              ))}
-            </div>
-          </Card>
+          <DashboardCalendar games={games} />
         </div>
       </section>
 
