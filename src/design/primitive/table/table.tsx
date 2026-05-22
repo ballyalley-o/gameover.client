@@ -1,44 +1,8 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from 'utility'
 
+import type { TableColumn, TableCellAlign, TableHeaderRowProps, TableRowProps, DataTableProps } from './type'
 import './style.css'
-
-type TableCellAlign = 'start' | 'center' | 'end'
-
-export type TableColumn<TData> = {
-  id       : string
-  header  ?: ReactNode
-  accessor?: keyof TData | ((row: TData) => ReactNode)
-  render  ?: (ctx: {
-    row     : TData
-    column  : TableColumn<TData>
-    rowIndex: number
-    value   : ReactNode
-  }) => ReactNode
-  align          ?: TableCellAlign
-  width          ?: string
-  className      ?: string
-  headerClassName?: string
-}
-
-type TableRowProps<TData> = HTMLAttributes<HTMLDivElement> & {
-  columns : TableColumn<TData>[]
-  row     : TData
-  rowIndex: number
-}
-
-type TableHeaderRowProps<TData> = HTMLAttributes<HTMLDivElement> & {
-  columns: TableColumn<TData>[]
-}
-
-type DataTableProps<TData> = {
-  columns      : TableColumn<TData>[]
-  data         : TData[]
-  getRowKey   ?: (row: TData, rowIndex: number) => string
-  className   ?: string
-  rowClassName?: string | ((row: TData, rowIndex: number) => string)
-  showHeader  ?: boolean
-}
 
 const getGridTemplate = <TData,>(columns: TableColumn<TData>[]) =>
   columns.map((column) => column.width ?? 'minmax(0, 1fr)').join(' ')
@@ -57,12 +21,7 @@ const getCellValue = <TData,>(row: TData, column: TableColumn<TData>) => {
 
 const getAlignClass = (align: TableCellAlign = 'start') => `table-cell-${align}`
 
-export const TableHeaderRow = <TData,>({
-  columns,
-  className,
-  style,
-  ...props
-}: TableHeaderRowProps<TData>) => {
+export const TableHeaderRow = <TData,>({ columns, className, style, ...props }: TableHeaderRowProps<TData>) => {
   return (
     <div
       role={'row'}
