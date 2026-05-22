@@ -9,8 +9,9 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias        : [
-      { find: /^gameover\/(.*)$/, replacement: path.resolve(__dirname, "config/$1") },
-      { find: 'gameover.design', replacement: path.resolve(__dirname, 'design/token/css/global.css') }
+      { find: /^gameover\/(.*)$/, replacement: path.resolve(__dirname, "src/config/$1") },
+      { find: 'gameover.design', replacement: path.resolve(__dirname, 'src/design/token/css/global.css') },
+      { find: 'gameover.design-token', replacement: path.resolve(__dirname, 'src/design/token/css/generated.css') },
     ],
   },
 })
