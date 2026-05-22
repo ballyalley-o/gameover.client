@@ -1,0 +1,1 @@
+export { default as BadgeTeam } from './badge-team'

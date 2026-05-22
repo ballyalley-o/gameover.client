@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import 'gameover.design-token';
+
+@layer utilities {
+    .team-badge {
+        display        : inline-flex;
+        align-items    : center;
+        justify-content: center;
+        width          : var(--icon-md);
+        height         : var(--icon-md);
+        border-radius  : var(--radius-xs);
+        background     : var(--color-palette-gray-600);
+        color          : var(--foreground);
+        font-size      : var(--font-size-2xs);
+        font-weight    : var(--font-weight-bold);
+    }
+
+    .team-badge-blue {
+        background: color-mix(in srgb, var(--color-palette-blue) 80%, var(--color-palette-black));
+    }
+
+    .team-badge-light {
+        background: var(--color-palette-white);
+        color     : var(--color-palette-black);
+    }
+
+    .team-badge-red {
+        background: color-mix(in srgb, var(--color-palette-red) 86%, var(--color-palette-black));
+    }
+
+    .team-badge-gold {
+        background: var(--color-palette-brand);
+        color     : var(--color-palette-black);
+    }
+}
