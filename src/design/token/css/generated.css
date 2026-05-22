@@ -17,6 +17,7 @@
   --color-palette-darker-blue: #323948;
   --color-palette-accent: #FFCF11;
   --color-palette-success: #C3FF00;
+  --color-palette-success-hover: #89B300;
   --color-palette-warning: #FFAC11;
   --color-palette-error: #E82818;
   --color-palette-red: #F10010;
@@ -28,7 +29,8 @@
   --color-palette-gray-500: #979797;
   --color-palette-gray-600: #1B1B1B;
   --color-palette-gray-700: #141414;
-  --color-interaction-hover-1-bg: #F2EED81A;
+  --color-interaction-hover-1-bg: #A38300;
+  --color-interaction-hover-2-bg: #F2EED81A;
   --radius-base: 8px;
   --radius-xs: 2px;
   --radius-sm: 4px;
