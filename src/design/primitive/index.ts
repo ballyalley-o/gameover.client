@@ -1,3 +1,6 @@
+export * from './button'
 export * from './card'
 export * from './container'
 export * from './stack'
+export * from './tab'
+export * from './table'
