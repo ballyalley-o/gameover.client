@@ -43,6 +43,9 @@
             "success": {
                 "value": "#C3FF00"
             },
+            "success-hover": {
+                "value": "#89B300"
+            },
             "warning": {
                 "value": "#FFAC11"
             },
@@ -79,11 +82,16 @@
         },
         "interaction": {
             "hover": {
-               "1" : {
+                "1" : {
+                    "bg": {
+                        "value": "#A38300"
+                    }
+                },
+                "2": {
                     "bg": {
                         "value": "#F2EED81A"
                     }
-               }
+                }
             },
             "active": {
                 "1": {
