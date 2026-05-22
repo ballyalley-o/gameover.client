@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import 'gameover.design-token';
+
+@layer utilities {
+    .tabs {
+        display    : flex;
+        align-items: center;
+        gap        : var(--spacing-xs);
+    }
+
+    .tabs-trigger {
+        padding      : var(--spacing-xs) var(--spacing-md);
+        border-radius: var(--radius-xs);
+        border       : none;
+        background   : transparent;
+        font-size    : var(--font-size-sm);
+        font-weight  : 500px;
+        cursor       : pointer;
+        transition   : background 120ms ease, color 120ms ease;
+    }
+
+    .tabs-trigger:hover {
+        color: var(--color-palette-success-hover);
+    }
+
+    .tabs-trigger-active {
+        color        : var(--color-interaction-active-1-bg);
+        border-bottom: 2px solid var(--color-palette-success);
+    }
+}
