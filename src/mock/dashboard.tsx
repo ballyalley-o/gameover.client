@@ -1,4 +1,5 @@
-import { type TableColumn } from 'design/primitive'
+import type { TableColumn } from 'design/primitive'
+
 export const scoreTeams = [
   { abbr: 'OKC', score: 123, color: 'blue', mark: 'OKC' },
   { abbr: 'SAS', score: 72, color: 'light', mark: 'SAS' },
@@ -18,6 +19,19 @@ export const rankings = [
   { team: 'Utah Jazz' },
   { team: 'Miami Heat', movement: '▼ 2', tone: 'down' },
 ]
+
+export const rankingColumns = [
+  { id: 'team', header: 'Team', accessor: 'team', width: 'minmax(12rem, 1fr)' },
+  {
+    id      : 'movement',
+    header  : '',
+    accessor: 'movement',
+    width   : '3rem',
+    align   : 'end',
+    render  : ({ row, value }) =>
+      value ? <strong className={`metric-trend metric-trend-${row.tone}`}>{value}</strong> : null,
+  },
+] satisfies TableColumn<(typeof rankings)[number]>[]
 
 export const standings = [
   { team: 'Detroit Pistons', wins: 51, losses: 9, owner: '@somedude', streak: 'W9', tone: 'up' },
