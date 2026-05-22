@@ -1,2 +1,2 @@
-export { DataTable, TableHeaderRow, default as TableRow } from './table-row'
-export type { TableColumn } from './table-row'
+export { DataTable, TableHeaderRow, default as TableRow } from './table'
+export type { TableColumn } from './table'

@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@layer utilities {
+    .data-table {
+        width    : 100%;
+        min-width: 0;
+    }
+
+    .table-row {
+        display              : grid;
+        grid-template-columns: var(--table-columns);
+        column-gap           : var(--table-column-gap, 0);
+        align-items          : center;
+        min-height           : 2.5rem;
+        border-top           : var(--border-width) solid rgb(242 238 216 / 0.06);
+        color                : var(--color-palette-text-secondary);
+    }
+
+    .table-header-row {
+        min-height    : 2rem;
+        border-top    : 0;
+        color         : var(--foreground);
+        font-weight   : var(--font-weight-bold);
+        text-transform: none;
+    }
+
+    .table-cell {
+        min-width    : 0;
+        overflow     : hidden;
+        padding-right: var(--table-cell-padding-inline-end, var(--spacing-md));
+        text-overflow: ellipsis;
+        white-space  : nowrap;
+    }
+
+    .table-cell-start {
+        text-align: left;
+    }
+
+    .table-cell-center {
+        text-align: center;
+    }
+
+    .table-cell-end {
+        text-align: right;
+    }
+}

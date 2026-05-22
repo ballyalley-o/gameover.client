@@ -1,13 +1,15 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
 import { cn } from 'utility'
 
+import './style.css'
+
 type TableCellAlign = 'start' | 'center' | 'end'
 
 export type TableColumn<TData> = {
-  id: string
-  header?: ReactNode
+  id       : string
+  header  ?: ReactNode
   accessor?: keyof TData | ((row: TData) => ReactNode)
-  render?: (ctx: {
+  render  ?: (ctx: {
     row     : TData
     column  : TableColumn<TData>
     rowIndex: number
