@@ -1,24 +1,22 @@
 import { useState } from 'react'
 import { CONFERENCE } from 'config'
+import { scoreTeams, stats, rankings, rankingColumns, standings, teamStats, games, leaders, standingsColumns, statColumns } from 'mock'
 import { Play, User } from 'lucide-react'
 import { Card, DataTable, CardDefault, Button, Tabs } from 'design/primitive'
-import { scoreTeams, stats, rankings, standings, teamStats, games, leaders, standingsColumns, statColumns } from 'mock'
+import { BadgeTeam } from 'component/shared/badge'
 
-import { DashboardCalendar } from './section'
-
-const TeamBadge = ({ mark, color = 'dark' }: { mark: string, color?: string }) => (
-  <div className={`team-badge team-badge-${color}`}>{mark}</div>
-)
+import { DashboardCalendar, DashboardLeagueLeader } from './section'
 
 function DashboardPage() {
   const [conference, setConference] = useState('all')
   return (
     <div className={'dashboard-page'}>
+
       <section className={'score-strip'}>
         <div className={'score-board'}>
           {scoreTeams.map((team) => (
             <div key={team.abbr} className={`score-team score-team-${team.color}`}>
-              <TeamBadge mark={team.mark} color={team.color} />
+              <BadgeTeam mark={team.mark} color={team.color} />
               <span>{team.abbr}</span>
               {team.favorite && <span className={'score-star'}>*</span>}
               <strong>{team.score}</strong>
@@ -48,12 +46,7 @@ function DashboardPage() {
       <section className={'dashboard-content-grid'}>
         <CardDefault className={'power-panel'} title={'power_rankings'}>
           <div className={'dashboard-list'}>
-            {rankings.map((item) => (
-              <div key={item.team} className={'dashboard-list-row'}>
-                <span>{item.team}</span>
-                {item.movement && <strong className={`metric-trend metric-trend-${item.tone}`}>{item.movement}</strong>}
-              </div>
-            ))}
+            <DataTable columns={rankingColumns} data={rankings}  showHeader={true} />
           </div>
         </CardDefault>
 
@@ -62,23 +55,23 @@ function DashboardPage() {
             <Tabs value={conference} onValueChange={setConference} items={CONFERENCE}/>
           </div>
           <div className={'standings-table'}>
-            <DataTable columns={standingsColumns} data={standings} showHeader={true} getRowKey={(team) => team.team} className={'standings-data-table'} />
+            <DataTable
+              columns={standingsColumns}
+              data={standings}
+              getRowKey={(team) => team.team}
+              rowClassName={'standings-row'}
+              showHeader={false}
+            />
           </div>
         </CardDefault>
 
         <div className={'dashboard-side-grid'}>
           <CardDefault className={'card'} title={'team_stats'}>
             <div className={'stat-table'}>
-              <DataTable columns={statColumns} data={teamStats} getRowKey={(item) => item.label} />
+              <DataTable columns={statColumns} data={teamStats} getRowKey={(item) => item.label} rowClassName={'stat-row'} />
             </div>
           </CardDefault>
-
-          <CardDefault className={'leader-panel'} title={'league_leaders'}>
-            <div className={'stat-table'}>
-              <DataTable columns={statColumns} data={teamStats} getRowKey={(item) => item.label} />
-            </div>
-          </CardDefault>
-
+          <DashboardLeagueLeader teamStat={teamStats}/>
           <DashboardCalendar games={games} />
         </div>
       </section>
