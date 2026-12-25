@@ -1,13 +1,21 @@
-import React from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn, transl, type LocaleKey } from 'utility'
 
-const Button = ({ className, label, icon }: { className: string, label: LocaleKey, icon?: React.ReactNode }) => {
-  return (
-    <button className={cn('button', className)}>
-        <span>{transl(label)}</span>
-        {icon}
-    </button>
-  )
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  label?: LocaleKey
+  icon?: ReactNode
 }
-
+const Button = ({
+  className,
+  label,
+  icon,
+  children,
+  type = 'button',
+  ...props
+}: ButtonProps) => (
+  <button {...props} type={type} className={cn('button', className)}>
+    <span>{label ? transl(label) : children}</span>
+    {icon}
+  </button>
+)
 export default Button

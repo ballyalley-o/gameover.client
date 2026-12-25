@@ -5,6 +5,7 @@ import { AppProvider } from 'app/provider'
 import router from 'route'
 
 import "design/token/css/global.css"
+import "./styles/workflow.css"
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
