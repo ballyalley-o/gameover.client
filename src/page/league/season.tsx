@@ -1,3 +1,4 @@
+import { Club } from '../../features/leagues/identity'
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage, leaguePath } from '../../api/client'
@@ -35,7 +36,7 @@ function SeasonBody({ leagueId }: { leagueId: string }) {
       if (game) {
         const played = await api<SeasonGame>(
           leaguePath(leagueId, `/season/games/${game.id}/play`),
-          { method: 'POST' }
+          { method: 'POST' },
         )
         navigate(`/leagues/${leagueId}/games/${played.id}`)
       } else {
@@ -62,14 +63,22 @@ function SeasonBody({ leagueId }: { leagueId: string }) {
         </Button>
       </div>
     )
-  const names = new Map(data.teams.map((t) => [t.id, t.name]))
+  const names = new Map(
+    data.teams.map((t) => [
+      t.id,
+      <>
+        <Club name={t.name} code={t.key} />
+        {t.name}
+      </>,
+    ]),
+  )
   const next = data.games.find((g) => g.id === data.nextGameId)
   const completed = data.games.filter((g) => g.status === 'completed').length
   const rounds = [...new Set(data.games.map((g) => g.round))]
   const activeRound = round || next?.round || rounds.at(-1) || 1
   const roundGames = data.games.filter((g) => g.round === activeRound)
   const playingTeams = new Set(
-    roundGames.flatMap((g) => [g.homeTeamId, g.awayTeamId])
+    roundGames.flatMap((g) => [g.homeTeamId, g.awayTeamId]),
   )
   const byes = data.teams.filter((t) => !playingTeams.has(t.id))
   const blockers = data.readiness.filter((r) => r.issues.length)
@@ -248,7 +257,7 @@ function SeasonBody({ leagueId }: { leagueId: string }) {
                       }
                     >
                       <th scope='row'>
-                        {index + 1}. {s.name}
+                        {index + 1}. {names.get(s.teamId) ?? s.name}
                       </th>
                       <td>{s.wins}</td>
                       <td>{s.losses}</td>

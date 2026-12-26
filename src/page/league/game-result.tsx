@@ -1,3 +1,4 @@
+import { Bio, Club } from '../../features/leagues/identity'
 import IllustratedAvatar from '../../features/leagues/illustrated-avatar'
 import { blue, red } from '../../features/broadcast/arena'
 import { Broadcast } from '../../features/broadcast/broadcast'
@@ -29,11 +30,14 @@ export function BoxScore({ team, jersey }: { team: TeamBox; jersey: string }) {
       | 'tpm'
       | 'tpa'
       | 'ftm'
-      | 'fta'
+      | 'fta',
   ) => team.players.reduce((sum, p) => sum + p[key], 0)
   return (
     <section className='go-stack'>
-      <h2>{team.name}</h2>
+      <h2>
+        <Club name={team.name} />
+        {team.name}
+      </h2>
       <p className='go-small go-muted go-box-scroll-hint'>
         Swipe the table to see all stats, including shooting.
       </p>
@@ -70,7 +74,7 @@ export function BoxScore({ team, jersey }: { team: TeamBox; jersey: string }) {
             {team.players.map((p) => (
               <tr key={p.playerId}>
                 <th scope='row'>
-                  <div className='go-box-player'>
+                  <Bio player={p} team={team.name} styleName='go-box-player'>
                     {p.avatar && (
                       <span aria-hidden='true'>
                         <IllustratedAvatar
@@ -87,7 +91,7 @@ export function BoxScore({ team, jersey }: { team: TeamBox; jersey: string }) {
                         {p.minutes === 0 ? ' · DNP' : ''}
                       </small>
                     </div>
-                  </div>
+                  </Bio>
                 </th>
                 <td>{p.minutes}</td>
                 <td>{p.points}</td>
@@ -158,7 +162,7 @@ function GameResultBody({
   gameId: string
 }) {
   const query = useQuery<GameDetail>(
-    leaguePath(leagueId, `/season/games/${gameId}`)
+    leaguePath(leagueId, `/season/games/${gameId}`),
   )
   const [busy, setBusy] = useState(false)
   const pending = useRef(false)
@@ -173,7 +177,7 @@ function GameResultBody({
     try {
       const game = await api<SeasonGame>(
         leaguePath(leagueId, `/season/games/${data.nextGameId}/play`),
-        { method: 'POST' }
+        { method: 'POST' },
       )
       navigate(`/leagues/${leagueId}/games/${game.id}`)
     } catch (cause) {
@@ -226,12 +230,14 @@ function GameResultBody({
             </span>
             <div className='go-matchup go-final-score'>
               <strong>
+                <Club name={result.home.name} />
                 {result.home.name}
                 <span>{result.home.score}</span>
                 <small>Home</small>
               </strong>
               <span className='go-muted'>–</span>
               <strong>
+                <Club name={result.away.name} />
                 {result.away.name}
                 <span>{result.away.score}</span>
                 <small>Away</small>

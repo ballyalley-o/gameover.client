@@ -1,3 +1,4 @@
+import {Club} from '../../features/leagues/identity'
 import { useState } from 'react'
 import PlayerProfile, {
   PlayerPortrait,
@@ -93,7 +94,7 @@ function TeamBody({ leagueId }: { leagueId: string }) {
         <>
           <div className='go-section-title'>
             <h2>
-              Your roster{' '}
+              <Club name={team.name} code={team.key}/>Your roster{' '}
               <span className='go-muted'>
                 / {roster.data?.length || 0} players
               </span>

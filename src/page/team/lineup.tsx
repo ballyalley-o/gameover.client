@@ -1,3 +1,4 @@
+import { Bio } from '../../features/leagues/identity'
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, errorMessage, leaguePath } from '../../api/client'
@@ -36,7 +37,7 @@ function LineupBody({ leagueId }: { leagueId: string }) {
   const teams = useQuery<LeagueTeam[]>(leaguePath(leagueId, '/team'))
   const team = teams.data?.find((t) => t.ownerUserId === user?.id)
   const data = useQuery<LineupData>(
-    team ? leaguePath(leagueId, `/lineup/${team.id}`) : null
+    team ? leaguePath(leagueId, `/lineup/${team.id}`) : null,
   )
   if (league.loading || teams.loading || data.loading)
     return <Loading>Loading your lineup…</Loading>
@@ -113,7 +114,7 @@ function LineupEditor({
           position: 'BENCH' as const,
           minutes: 0,
         })),
-      ]
+      ],
   )
   const [saved, setSaved] = useState(!!data.lineup && data.issues.length === 0)
   const [busy, setBusy] = useState(false)
@@ -130,11 +131,11 @@ function LineupEditor({
     slots.length !== data.roster.length
   )
     issues.push(
-      'Choose five different starters and include every roster player once.'
+      'Choose five different starters and include every roster player once.',
     )
   if (
     slots.some(
-      (s) => !Number.isInteger(s.minutes) || s.minutes < 0 || s.minutes > 48
+      (s) => !Number.isInteger(s.minutes) || s.minutes < 0 || s.minutes > 48,
     ) ||
     slots.slice(0, 5).some((s) => s.minutes < 1)
   )
@@ -144,7 +145,7 @@ function LineupEditor({
     slots.some(
       (s) =>
         map.get(s.playerId)?.status === 'Inactive' &&
-        (s.position !== 'BENCH' || s.minutes > 0)
+        (s.position !== 'BENCH' || s.minutes > 0),
     )
   )
     issues.push('Inactive players need zero bench minutes.')
@@ -166,8 +167,8 @@ function LineupEditor({
   const minutes = (index: number, value: string) =>
     change(
       slots.map((s, i) =>
-        i === index ? { ...s, minutes: value === '' ? 0 : Number(value) } : s
-      )
+        i === index ? { ...s, minutes: value === '' ? 0 : Number(value) } : s,
+      ),
     )
   const move = (index: number, direction: number) => {
     const next = [...slots]
@@ -186,7 +187,7 @@ function LineupEditor({
       if (kind === 'cpu') {
         await api(leaguePath(leagueId, '/lineup/cpu/auto'), { method: 'POST' })
         const fresh = await api<LineupData>(
-          leaguePath(leagueId, `/lineup/${data.team.id}`)
+          leaguePath(leagueId, `/lineup/${data.team.id}`),
         )
         setCpuTeams(fresh.cpuTeams)
         setMessage('CPU lineups are ready.')
@@ -194,17 +195,17 @@ function LineupEditor({
         const result = await api<{ lineup: Slot[] }>(
           leaguePath(
             leagueId,
-            `/lineup/${data.team.id}${kind === 'auto' ? '/auto' : ''}`
+            `/lineup/${data.team.id}${kind === 'auto' ? '/auto' : ''}`,
           ),
           {
             method: kind === 'auto' ? 'POST' : 'PUT',
             ...(kind === 'save' ? { body: { lineup: slots } } : {}),
-          }
+          },
         )
         setSlots(result.lineup)
         setSaved(true)
         setMessage(
-          kind === 'auto' ? 'Best lineup selected and saved.' : 'Lineup saved.'
+          kind === 'auto' ? 'Best lineup selected and saved.' : 'Lineup saved.',
         )
       }
     } catch (cause) {
@@ -287,7 +288,7 @@ function LineupEditor({
               >
                 <span className='go-eyebrow'>{slot.position}</span>
                 {player && (
-                  <div className='go-lineup-player'>
+                  <Bio player={player} styleName='go-lineup-player'>
                     <PlayerPortrait player={player} />
                     <div>
                       <strong>{player.name}</strong>
@@ -296,7 +297,7 @@ function LineupEditor({
                         OVR
                       </small>
                     </div>
-                  </div>
+                  </Bio>
                 )}
                 <label>
                   Starter at {slot.position}
@@ -356,7 +357,7 @@ function LineupEditor({
               if (!player) return null
               return (
                 <div className='go-lineup-bench-row' key={slot.playerId}>
-                  <div className='go-lineup-player'>
+                  <Bio player={player} styleName='go-lineup-player'>
                     <span className='go-muted'>{offset + 1}</span>
                     <PlayerPortrait player={player} />
                     <div>
@@ -366,7 +367,7 @@ function LineupEditor({
                         OVR{player.status === 'Inactive' ? ' · Inactive' : ''}
                       </small>
                     </div>
-                  </div>
+                  </Bio>
                   <label>
                     Minutes
                     <input

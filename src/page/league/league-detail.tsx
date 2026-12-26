@@ -1,3 +1,4 @@
+import { Club } from '../../features/leagues/identity'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage, leaguePath } from '../../api/client'
@@ -141,6 +142,7 @@ function LeagueDetailBody({ leagueId }: { leagueId: string }) {
           <div>
             <span className='go-eyebrow'>Your team</span>
             <h2>
+              <Club name={ownTeam.name} code={ownTeam.key} />
               {ownTeam.city} {ownTeam.name}
             </h2>
             <p className='go-muted'>Your seat in the league is ready.</p>
@@ -170,6 +172,7 @@ function LeagueDetailBody({ leagueId }: { leagueId: string }) {
                 {team.key}
               </span>
               <h3>
+                <Club name={team.name} code={team.key} />
                 {team.city} {team.name}
               </h3>
               <p className='go-muted'>
@@ -233,6 +236,14 @@ function LeagueDetailBody({ leagueId }: { leagueId: string }) {
           </div>
           <div className='go-panel go-stack'>
             <h2>Get ready to draft</h2>
+            {data.status === 'pending' && (
+              <Link
+                className='go-link-button'
+                to={`/leagues/${leagueId}/classic-draft`}
+              >
+                Classic draft & trades
+              </Link>
+            )}
             <p className='go-muted'>
               Every accepted member must choose a team first. Starting the
               automatic draft fills each roster and closes invitations.
