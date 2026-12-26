@@ -1,3 +1,4 @@
+import { Bio } from '../../features/leagues/identity'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
@@ -90,7 +91,7 @@ function SidePanel({
   const [expanded, setExpanded] = useState(false)
   const available = teams.filter((t) => t.id !== rival)
   const clubs = Array.from(
-    new Map(available.map((t) => [t.code, t.name]))
+    new Map(available.map((t) => [t.code, t.name])),
   ).sort((a, b) => a[1].localeCompare(b[1]))
   const years = available.filter((t) => t.code === team.code)
   const starters = selection.starters
@@ -99,7 +100,7 @@ function SidePanel({
     ...team.roster.map((_, i) => i).filter((i) => !starters.includes(i)),
   ]
   const rating = Math.round(
-    starters.reduce((sum, i) => sum + team.roster[i].overall, 0) / 5
+    starters.reduce((sum, i) => sum + team.roster[i].overall, 0) / 5,
   )
   function replace(slot: number, index: number) {
     const next = [...starters]
@@ -138,8 +139,8 @@ function SidePanel({
             change(
               pick(
                 (options.find((t) => t.year === team.year) ?? options.at(-1)!)
-                  .id
-              )
+                  .id,
+              ),
             )
           }}
         >
@@ -207,13 +208,13 @@ function SidePanel({
             <div key={p.id}>
               {slot === 5 && <h3 className='ex-bench'>Bench</h3>}
               <div className={'ex-player' + (out ? ' ex-out' : '')}>
-                <span aria-hidden='true'>
+                <Bio player={p} team={team.name}>
                   <IllustratedAvatar
                     player={{ name: p.name, playerId: p.id }}
                     compact
                     jersey={jersey}
                   />
-                </span>
+                </Bio>
                 <small>{positions[slot] ?? p.position}</small>
                 {editing && slot < 5 ? (
                   <select
@@ -232,7 +233,7 @@ function SidePanel({
                     ))}
                   </select>
                 ) : (
-                  <span>{p.name}</span>
+                  <Bio player={p} team={team.name} />
                 )}
                 <b>{out ? 'OUT' : p.overall}</b>
               </div>
@@ -296,7 +297,7 @@ function Setup({ catalog }: { catalog: Catalog }) {
         const slot = starters.findIndex((i) => team.roster[i].injured)
         if (slot !== -1)
           starters[slot] = team.roster.findIndex(
-            (p, i) => !p.injured && !starters.includes(i)
+            (p, i) => !p.injured && !starters.includes(i),
           )
         next[side] = { ...next[side], starters }
       }
@@ -305,7 +306,8 @@ function Setup({ catalog }: { catalog: Catalog }) {
   }
   const rival = teams.find(
     (t) =>
-      t.year === Number(config.home.id.split('-')[1]) && t.id !== config.home.id
+      t.year === Number(config.home.id.split('-')[1]) &&
+      t.id !== config.home.id,
   )!
   return (
     <>
@@ -314,6 +316,7 @@ function Setup({ catalog }: { catalog: Catalog }) {
         <h1>Exhibition Game</h1>
         <i />
       </div>
+      <Link className="go-link-button" to="/classic/quick">Draft & trade Classic teams →</Link>
       <div className='ex-layout'>
         {sidePanel('home')}
         {sidePanel('away')}
@@ -537,7 +540,7 @@ export default function ExhibitionPage() {
   const { gameId } = useParams()
   const page = useRef<HTMLDivElement>(null)
   const query = useQuery<Catalog | Match>(
-    gameId ? '/exhibition/' + gameId : '/exhibition'
+    gameId ? '/exhibition/' + gameId : '/exhibition',
   )
   useEffect(() => {
     if (!query.loading) {

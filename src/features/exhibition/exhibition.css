@@ -1,3 +1,6 @@
+.ex-page .tv-heading {
+  color: var(--color-palette-white);
+}
 .go-app:has(.ex-page) .go-sidebar {
   display: none;
 }
@@ -493,3 +496,5 @@
     gap: 12px;
   }
 }
+.ex-page .ex-layout .ex-player button.bio-link,.ex-page .ex-result button.bio-link {background:none;box-shadow:none;border:0;padding:0;text-align:left;color:inherit;overflow-wrap:anywhere}
+.ex-player .bio-link:first-child {width:36px;height:36px}

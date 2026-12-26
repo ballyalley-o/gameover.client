@@ -1,9 +1,10 @@
-import IllustratedAvatar from '../leagues/illustrated-avatar'
 import type { CSSProperties, ReactNode } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Bio, Club } from '../../features/leagues/identity'
 import { api, errorMessage } from '../../api/client'
 import type { GameDetail, LiveGame, Side } from '../../api/season-types'
+import IllustratedAvatar from '../leagues/illustrated-avatar'
 import { arena, HEIGHT, WIDTH } from './arena'
 import { paint, scene } from './court'
 import {
@@ -17,9 +18,11 @@ import {
 import './broadcast.css'
 
 interface Props {
+  local?: (finish: boolean) => LiveGame | null
   initial: LiveGame
   path: string
   gameId: string
+  onBack?: () => void
   backTo: string
   backLabel: string
   caption: string
@@ -44,7 +47,7 @@ function resume(key: string, live: LiveGame) {
       return {
         seconds: Math.max(
           0,
-          Math.min(saved.seconds, timing(live.play).duration)
+          Math.min(saved.seconds, timing(live.play).duration),
         ),
         paused: !!saved.paused,
         speed: [1, 2, 4].includes(saved.speed) ? saved.speed : 1,
@@ -55,7 +58,14 @@ function resume(key: string, live: LiveGame) {
   return fallback
 }
 
-function useBroadcast({ initial, path, gameId, canManage, onFinal }: Props) {
+function useBroadcast({
+  local,
+  initial,
+  path,
+  gameId,
+  canManage,
+  onFinal,
+}: Props) {
   const key = 'gameover:watch:' + gameId
   const [live, setLive] = useState(initial)
   const [playback, setPlayback] = useState(() => resume(key, initial))
@@ -76,7 +86,8 @@ function useBroadcast({ initial, path, gameId, canManage, onFinal }: Props) {
     setFinishing(true)
     setFinishError('')
     try {
-      await api(path + '/finish', { method: 'POST' })
+      if (local) local(true)
+      else await api(path + '/finish', { method: 'POST' })
       onFinal()
     } catch (cause) {
       setFinishError(errorMessage(cause))
@@ -131,15 +142,17 @@ function useBroadcast({ initial, path, gameId, canManage, onFinal }: Props) {
     const next = async () => {
       const signal = controller.signal
       try {
-        const game = canManage
-          ? await api<GameDetail['game']>(path + '/advance', {
-              method: 'POST',
-              body: { sequence },
-              signal,
-            })
-          : (await api<GameDetail>(path, { signal })).game
+        const game = local
+          ? { live: local(false), result: null }
+          : canManage
+            ? await api<GameDetail['game']>(path + '/advance', {
+                method: 'POST',
+                body: { sequence },
+                signal,
+              })
+            : (await api<GameDetail>(path, { signal })).game
         if (signal.aborted) return
-        if (game.result) {
+        if (game.result || (local && !game.live)) {
           onFinal()
           return
         }
@@ -160,7 +173,7 @@ function useBroadcast({ initial, path, gameId, canManage, onFinal }: Props) {
       controller.abort()
       window.clearTimeout(timer)
     }
-  }, [canManage, path, sequence, done, error, paused, onFinal])
+  }, [local, canManage, path, sequence, done, error, paused, onFinal])
 
   return {
     live,
@@ -202,7 +215,7 @@ function Court({
     .find((p) => p.playerId === selected)
   const portrait = useMemo(
     () => focus && { name: focus.name, ...focus.avatar },
-    [focus]
+    [focus],
   )
   const p = live.play
   const { end, finish } = timing(p)
@@ -211,12 +224,12 @@ function Court({
   const board = Number(
     seconds >= end &&
       !!p.rebound &&
-      live.box[p.rebound.side].players[p.rebound.player] === focus
+      live.box[p.rebound.side].players[p.rebound.player] === focus,
   )
   const assist = Number(
     seconds >= finish &&
       p.assist &&
-      live.box[p.side].players[p.passer] === focus
+      live.box[p.side].players[p.passer] === focus,
   )
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
@@ -251,27 +264,30 @@ function Court({
         )
       })}
       {focus && (
-        <button
-          className='tv-player'
-          onClick={() => select(undefined)}
-          aria-label={'Close player details for ' + focus.name}
-        >
-          {portrait && (
-            <IllustratedAvatar
-              player={portrait}
-              jersey={
-                live.box.home.players.includes(focus)
-                  ? uniforms.home
-                  : uniforms.away
-              }
-            />
-          )}
-          <span>
-            <b>{focus.name}</b> {focus.position} · {focus.points + points} PTS ·{' '}
-            {focus.rebounds + board} REB · {focus.assists + assist} AST
-          </span>{' '}
-          ✕
-        </button>
+        <div className='tv-player'>
+          <Bio player={focus} styleName='go-box-player'>
+            {portrait && (
+              <IllustratedAvatar
+                player={portrait}
+                jersey={
+                  live.box.home.players.includes(focus)
+                    ? uniforms.home
+                    : uniforms.away
+                }
+              />
+            )}
+            <span>
+              <b>{focus.name}</b> {focus.position} · {focus.points + points} PTS
+              · {focus.rebounds + board} REB · {focus.assists + assist} AST
+            </span>{' '}
+          </Bio>
+          <button
+            onClick={() => select(undefined)}
+            aria-label={'Close player details for ' + focus.name}
+          >
+            ✕
+          </button>
+        </div>
       )}
     </div>
   )
@@ -307,9 +323,9 @@ export function Broadcast(props: Props) {
       [p, ...live.recent].flatMap((play) =>
         commentary(box, play)
           .reverse()
-          .map((cue) => ({ ...cue, current: play === p }))
+          .map((cue) => ({ ...cue, current: play === p })),
       ),
-    [p, live, box]
+    [p, live, box],
   )
   const events = cues
     .filter((row) => !row.current || row.at <= seconds)
@@ -318,7 +334,7 @@ export function Broadcast(props: Props) {
     seconds >= timing(p).end ? (p.rebound?.side ?? opposite(p.side)) : p.side
   const team = (side: Side) => (
     <div className={'tv-team tv-' + side}>
-      {props.badges?.[side]}
+      {props.badges?.[side] ?? <Club name={box[side].name} />}
       <div>
         <small>
           {side.toUpperCase()}{' '}
@@ -343,7 +359,13 @@ export function Broadcast(props: Props) {
       }
     >
       <header className='tv-heading'>
-        <Link to={props.backTo}>← {props.backLabel}</Link>
+        {props.onBack ? (
+          <button className='go-text-button' onClick={props.onBack}>
+            ← {props.backLabel}
+          </button>
+        ) : (
+          <Link to={props.backTo}>← {props.backLabel}</Link>
+        )}
         <span>{props.caption}</span>
       </header>
       <div className='tv-frame'>
