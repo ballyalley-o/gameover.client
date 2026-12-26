@@ -1,3 +1,5 @@
+import { Play, LocalMode, LeagueDraft } from './features/play'
+import Trades from './page/league/trades'
 import ExhibitionPage from './features/exhibition/exhibition'
 import SeasonPage from './page/league/season'
 import StatisticsPage from './page/league/statistics'
@@ -14,6 +16,8 @@ import TeamPage from './page/team/league'
 import NotFound from './page/not-found'
 
 export default createBrowserRouter([
+  { path: '/play', element: <Play /> },
+  { path: '/classic/:mode?', element: <LocalMode /> },
   { path: '/sign-in', element: <AuthPage key='sign-in' mode='sign-in' /> },
   { path: '/sign-up', element: <AuthPage key='sign-up' mode='sign-up' /> },
   {
@@ -33,6 +37,8 @@ export default createBrowserRouter([
       { path: 'leagues/:leagueId', element: <LeagueDetail /> },
       { path: 'leagues/:leagueId/roster', element: <TeamPage /> },
       { path: 'leagues/:leagueId/lineup', element: <LineupPage /> },
+      { path: 'leagues/:leagueId/classic-draft', element: <LeagueDraft /> },
+      { path: 'leagues/:leagueId/trades', element: <Trades /> },
       { path: 'leagues/:leagueId/season', element: <SeasonPage /> },
       { path: 'leagues/:leagueId/statistics', element: <StatisticsPage /> },
       { path: 'leagues/:leagueId/games/:gameId', element: <GameResultPage /> },

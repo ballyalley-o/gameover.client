@@ -731,3 +731,52 @@
 
 .go-badge-public { background: var(--color-palette-public-chip); border-color: var(--color-palette-public-chip); color: var(--color-palette-text-on-yellow); }
 .go-badge-private { background: var(--color-palette-private-chip); border-color: var(--color-palette-private-chip); color: var(--color-palette-text-on-yellow); }
+.classic {margin:auto;max-width:76rem}
+.classic-setup .go-action[aria-pressed='false'],
+.mode-tabs > button[aria-pressed='false'] {
+  background: var(--color-palette-white);
+  border-color: currentColor;
+}
+.classic .go-list-row {padding-block:.55rem;border-bottom:1px solid var(--color-palette-gray-400);gap:.4rem}
+.classic .go-list-row .bio-link {flex:1;min-width:9rem}
+.classic summary,.bio-link {cursor:pointer}
+.free-list {max-height:22rem;overflow:auto}
+.club-mark {display:inline-grid;place-items:center;vertical-align:middle;width:2.25rem;height:2.25rem;background:#343434;color:white;font-size:.75rem;border-radius:50%;margin-right:.5rem}
+.club-mark .ex-badge {width:100%;filter:none}
+.bio-link {text-align:left;color:inherit;font:inherit}
+.bio-link:hover {text-decoration:underline}
+.bio-card {margin:auto;width:min(26rem,92vw);max-height:85dvh;overflow:auto;color:var(--color-palette-text)}
+.bio-card::backdrop {background:#0009}
+.bio-card form {float:right}
+.bio-face {width:6rem}
+.bio-card dl>div {display:flex;justify-content:space-between;padding:.35rem;border-bottom:1px solid var(--color-palette-gray-400);text-transform:capitalize}
+
+.play-header {flex-wrap:wrap;gap:1.5rem}
+.play-header .go-subnav {align-items:center}
+.mode-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.mode-card {display:grid;gap:1rem;grid-template-rows:auto auto 1fr auto;text-decoration:none;transition:border-color .15s}
+.mode-card:hover,.mode-card:focus-visible {border-color:var(--color-palette-text)}
+.mode-card strong,.mode-tabs [aria-pressed=true] {background:var(--color-palette-gundam-yellow);color:var(--color-palette-text-on-yellow);padding:.75rem 1rem;border-radius:var(--radius-sm);width:fit-content}
+.mode-tabs {display:flex;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--color-palette-gray-400);padding-bottom:.75rem}
+.mode-tabs button {cursor:pointer;padding:.75rem;font-weight:600}
+.classic {grid-template-columns:minmax(0,1fr);width:100%}
+.classic .roster-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));align-items:start}
+.classic .roster-grid .go-panel {align-items:stretch}
+.classic .go-list-row .bio-link {overflow-wrap:anywhere;min-width:0}
+.classic .go-list-row .go-text-button {flex:none}
+.classic-setup h2:not(:first-child) {padding-top:1rem;border-top:1px solid var(--color-palette-gray-400)}
+.classic .go-actions button {max-width:100%;min-width:0}
+.classic .go-actions {gap:.7rem}
+.classic .go-actions label {display:flex;align-items:center}
+.classic .go-actions select {width:auto;max-width:100%}
+.classic .go-form input[type=file] {max-width:100%}
+.bio-card dl>div {gap:1rem}
+.bio-card dd {overflow-wrap:anywhere;text-align:right}
+.bio-card:not([open]) {display:none}
+@media(max-width:640px){
+  .play-header .go-subnav {order:2;width:100%}
+  .play-header .brand-logo-size {height:1.6rem}
+  .classic .go-form-row {grid-template-columns:minmax(0,1fr)}
+  .mode-tabs button,.mode-tabs [aria-pressed=true] {padding:.6rem;font-size:.85rem}
+  .go-app .go-primary-nav {flex-wrap:wrap}
+}

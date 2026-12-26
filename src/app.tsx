@@ -10,6 +10,17 @@ export default function App() {
   const location = useLocation()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  if (
+    session.status !== 'loading' &&
+    !session.user &&
+    (location.pathname === '/' || location.pathname === '/exhibition')
+  )
+    return (
+      <Navigate
+        to={location.pathname === '/' ? '/play' : '/classic/quick'}
+        replace
+      />
+    )
   if (session.status === 'loading')
     return (
       <main className='go-entry'>
@@ -55,6 +66,7 @@ export default function App() {
       <header className='go-topbar'>
         <BrandNavLogo />
         <nav className='go-primary-nav' aria-label='Main'>
+          <NavLink to='/play'>Play</NavLink>
           <NavLink to='/dashboard'>Dashboard</NavLink>
           <NavLink to='/leagues'>Leagues</NavLink>
           <NavLink to='/exhibition'>Exhibition</NavLink>
@@ -72,6 +84,7 @@ export default function App() {
       </header>
       <div className='app-shell'>
         <aside className='app-sidebar go-sidebar'>
+          <Link to='/classic'>Classic leagues</Link>
           <span className='go-eyebrow'>League lounge</span>
           <NavLink to='/dashboard'>Overview</NavLink>
           <NavLink to='/leagues' end>
