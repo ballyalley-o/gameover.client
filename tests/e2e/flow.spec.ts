@@ -781,6 +781,8 @@ test('creates a season, plays saved-lineup games once, and persists box scores a
     page.getByRole('button', { name: 'Play next game', exact: true })
   ).toBeEnabled()
   await expect(page.getByRole('heading', { name: 'Season Hub', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Top 5 statistical leaders' })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Statistics & awards', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Top 5 statistical leaders' })).toBeVisible()
   const profiles = (await (await page.request.get(`${seasonPath}/award-profiles`)).json()).data
   const rookieId = profiles[0].id
@@ -788,6 +790,7 @@ test('creates a season, plays saved-lineup games once, and persists box scores a
   expect((await page.request.put(`${seasonPath}/award-profiles/${rookieId}`, { data: { experience: -1, previous: null } })).status()).toBe(400)
   const initial = (await (await page.request.get(seasonPath)).json()).data
   expect(initial.games).toHaveLength(2)
+  await page.getByRole('link', { name: 'Schedule & standings', exact: true }).click()
   await screenshot(
     page,
     'GameOver-season-desktop.png',
@@ -1031,6 +1034,9 @@ test('creates a season, plays saved-lineup games once, and persists box scores a
     .getByRole('link', { name: 'Schedule & standings', exact: true })
     .click()
   await expect(page.getByRole('status')).toContainText('Season complete')
+  await expect(page.getByRole('heading', { name: 'Statistics & awards' })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Statistics & awards', exact: true }).click()
+  await expect(page).toHaveURL(new RegExp(`/leagues/${leagueId}/statistics$`))
   await expect(page.getByRole('heading', { name: 'Season award winners' })).toBeVisible()
   const statistics = (await (await page.request.get(`${seasonPath}/statistics`)).json()).data
   expect(statistics.final).toBe(true)
