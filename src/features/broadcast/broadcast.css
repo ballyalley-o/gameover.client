@@ -1,13 +1,12 @@
 .tv {
-  --ink: #101732;
-  --silver: #c4c5c9;
-  --bevel: inset 2px 2px #fff, inset -2px -2px #60616a;
+  --ink: #5B5B5B;
+  --silver: #C4C4C3;
+  --bevel: inset 2px 2px #ECECEC, inset -2px -2px #5B5B5B;
   width: min(100%, 960px);
   min-width: 0;
   margin: 0 auto;
   font:
-    bold 15px/1.3 'Courier New',
-    monospace;
+    bold 15px/1.3 var(--font-family-sans);
   color: var(--ink);
   container-type: inline-size;
 }
@@ -21,13 +20,13 @@
   justify-content: space-between;
 }
 .tv-heading {
-  font: normal 14px/1.4 system-ui;
-  color: #c7c7cd;
+  font: normal 14px/1.4 var(--font-family-sans);
+  color: var(--color-palette-white);
   margin-bottom: 14px;
   flex-wrap: wrap;
 }
 .tv-heading a {
-  color: #ffdb5a;
+  color: var(--color-palette-white);
   text-decoration: none;
 }
 .tv-heading a:hover {
@@ -38,33 +37,31 @@
   background: var(--silver);
   box-shadow:
     var(--bevel),
-    4px 5px black;
-  border: 1px solid #191927;
+    4px 5px var(--color-palette-black);
+  border: 1px solid #5B5B5B;
 }
 .tv-title {
-  background: #101a85;
-  color: white;
+  background: #5B5B5B;
+  color: var(--color-palette-white);
   padding: 5px 10px;
 }
 .tv-title h1 {
   font:
-    italic 1000 clamp(16px, 2.5cqw, 23px)/1.15 Arial,
-    sans-serif;
+    italic 800 clamp(16px, 2.5cqw, 23px)/1.15 var(--font-family-sans);
   letter-spacing: -1px;
-  color: #ffde34;
+  color: var(--color-palette-white);
 }
 .tv-title h1 span {
-  color: white;
+  color: var(--color-palette-white);
   font:
-    bold 15px 'Courier New',
-    monospace;
+    bold 15px var(--font-family-sans);
   letter-spacing: 0;
 }
 .tv-title strong {
   font-size: 14px;
   letter-spacing: 1px;
   padding: 2px 8px;
-  background: #c91f2b;
+  background: #5B5B5B;
   white-space: nowrap;
 }
 .tv-controls {
@@ -82,10 +79,10 @@
 }
 .tv-controls button,
 .tv-feed button {
-  color: #111;
+  color: #5B5B5B;
   background: var(--silver);
   box-shadow: var(--bevel);
-  border: 1px solid #191a25;
+  border: 1px solid #5B5B5B;
   font: inherit;
   padding: 4px 11px;
   min-height: 34px;
@@ -102,27 +99,27 @@
 .tv-controls button[aria-pressed='true'],
 .tv-controls button:active {
   box-shadow:
-    inset 2px 2px #444,
-    inset -1px -1px white;
-  background: #0b2173;
-  color: white;
+    inset 2px 2px #5B5B5B,
+    inset -1px -1px var(--color-palette-white);
+  background: #5B5B5B;
+  color: var(--color-palette-white);
 }
 .tv button:focus-visible {
-  outline: 3px solid #00c7ff;
+  outline: 3px solid #ACACAB;
   outline-offset: 1px;
 }
 .tv-scoreboard {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: stretch;
-  background: #0a1021;
-  color: white;
+  background: #5B5B5B;
+  color: var(--color-palette-white);
   border: 3px solid;
-  border-color: #616479 #eee #eee #616479;
+  border-color: #5B5B5B #ECECEC #ECECEC #5B5B5B;
 }
 .tv-scoreboard small {
   display: block;
-  font: bold clamp(11px, 1.5cqw, 14px)/1.2 monospace;
+  font: bold clamp(11px, 1.5cqw, 14px)/1.2 var(--font-family-sans);
   letter-spacing: 1px;
 }
 .tv-team {
@@ -147,13 +144,12 @@
 .tv-team strong {
   display: block;
   font:
-    900 clamp(14px, 2.35cqw, 23px)/1.05 Arial,
-    sans-serif;
+    800 clamp(14px, 2.35cqw, 23px)/1.05 var(--font-family-sans);
   overflow-wrap: anywhere;
 }
 .tv-team b,
 .tv-time b {
-  font: bold clamp(22px, 5.1cqw, 50px)/1 monospace;
+  font: bold clamp(22px, 5.1cqw, 50px)/1 var(--font-family-sans);
   letter-spacing: -0.06em;
 }
 .tv-time {
@@ -164,11 +160,11 @@
   padding: 6px 2cqw;
 }
 .tv-time b {
-  color: #ffdd37;
+  color: var(--color-palette-white);
   font-size: clamp(17px, 3.8cqw, 36px);
 }
 .tv-time div + div b {
-  color: #ff6253;
+  color: #5B5B5B;
 }
 .tv-court {
   position: relative;
@@ -191,7 +187,7 @@
 }
 .tv-sprite:hover,
 .tv-sprite[aria-pressed='true'] {
-  outline: 2px dashed #fff;
+  outline: 2px dashed #ECECEC;
 }
 .tv-player {
   position: absolute;
@@ -199,9 +195,9 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 300;
-  background: #101732;
-  color: white;
-  border: 2px solid #fff;
+  background: #5B5B5B;
+  color: var(--color-palette-white);
+  border: 2px solid #ECECEC;
   padding: 5px 10px;
   width: max-content;
   max-width: 98%;
@@ -209,27 +205,26 @@
   font-size: clamp(11px, 1.8cqw, 16px);
 }
 .tv-player b {
-  color: #ffdf38;
+  color: var(--color-palette-white);
 }
 .tv-feed {
   margin-top: 4px;
-  background: #fff;
+  background: #ECECEC;
   color: var(--ink);
   border: 2px solid;
-  border-color: #656579 #eee #eee #656579;
+  border-color: #5B5B5B #ECECEC #ECECEC #5B5B5B;
 }
 .tv-feed h2 {
-  background: #101a85;
-  color: #fff;
+  background: #5B5B5B;
+  color: #ECECEC;
   font:
-    bold 15px/1.4 'Courier New',
-    monospace;
+    bold 15px/1.4 var(--font-family-sans);
   text-transform: uppercase;
   padding: 4px 10px;
   letter-spacing: 1px;
 }
 .tv-feed h2 small {
-  color: #fff1a0;
+  color: #ECECEC;
   font-size: 12px;
   letter-spacing: 0;
 }
@@ -247,16 +242,16 @@
   align-items: baseline;
   gap: 10px;
   padding: 8px 10px;
-  border-bottom: 1px dotted #999;
+  border-bottom: 1px dotted #ACACAB;
   font-size: 14px;
 }
 .tv-feed li:first-child {
-  background: #fff6b0;
+  background: #ECECEC;
 }
 .tv-feed li b {
   text-align: center;
   background: var(--team);
-  color: #fff;
+  color: #ECECEC;
   font-size: 13px;
   padding: 2px 0;
 }
@@ -266,7 +261,7 @@
 .tv-feed p,
 .tv-feed [role='alert'] {
   padding: 8px;
-  background: #ffdfbd;
+  background: #ECECEC;
 }
 @container (max-width:620px) {
   .tv-title h1 span,
@@ -333,7 +328,7 @@
   flex-wrap: wrap;
 }
 .tv-controls .tv-finish {
-  color: #101a85;
+  color: #5B5B5B;
   white-space: nowrap;
 }
 .tv-confirm {
@@ -344,26 +339,26 @@
   border: 1px solid var(--ink);
   box-shadow:
     var(--bevel),
-    4px 5px #000;
+    4px 5px #5B5B5B;
   padding: 5px;
   font: inherit;
 }
 .tv-confirm::backdrop {
-  background: #05091bb3;
+  background: #5B5B5Bb3;
 }
 .tv-confirm h2 {
   font: inherit;
   padding: 8px;
-  background: #101a85;
-  color: white;
+  background: #5B5B5B;
+  color: var(--color-palette-white);
 }
 .tv-confirm p {
   padding: 14px 12px;
-  font: normal 16px/1.4 system-ui;
+  font: normal 16px/1.4 var(--font-family-sans);
 }
 .tv-confirm p[role='alert'] {
   padding-top: 0;
-  color: #7d0711;
+  color: #5B5B5B;
 }
 .tv-confirm div {
   display: flex;
@@ -372,7 +367,7 @@
   padding: 0 12px 12px;
 }
 .tv-confirm button {
-  border: 1px solid #191a25;
+  border: 1px solid #5B5B5B;
   box-shadow: var(--bevel);
   padding: 8px 12px;
   min-height: 42px;
@@ -380,8 +375,8 @@
   background: var(--silver);
 }
 .tv-confirm button:last-child {
-  background: #101a85;
-  color: white;
+  background: #5B5B5B;
+  color: var(--color-palette-white);
 }
 .tv-confirm button:disabled {
   opacity: 0.65;

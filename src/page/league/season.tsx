@@ -1,4 +1,3 @@
-import SeasonStatistics from './season-statistics'
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage, leaguePath } from '../../api/client'
@@ -81,7 +80,6 @@ function SeasonBody({ leagueId }: { leagueId: string }) {
         Create the season, play the next league matchup, and follow your team’s
         progress.
       </PageHeading>
-      <a className='go-inline-link' href='#statistics-title'>Statistics & awards ↓</a>
       {error && <Notice error>{error}</Notice>}
       <div className='go-section-title'>
         <p className='go-muted'>
@@ -336,7 +334,6 @@ function SeasonBody({ leagueId }: { leagueId: string }) {
           </section>
         </>
       )}
-      <SeasonStatistics leagueId={leagueId} canManage={data.canManage} locked={completed > 0 || data.games.some(g => g.inProgress)} />
     </div>
   )
 }

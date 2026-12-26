@@ -1,5 +1,6 @@
 import ExhibitionPage from './features/exhibition/exhibition'
 import SeasonPage from './page/league/season'
+import StatisticsPage from './page/league/statistics'
 import GameResultPage from './page/league/game-result'
 import LineupPage from './page/team/lineup'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
@@ -33,6 +34,7 @@ export default createBrowserRouter([
       { path: 'leagues/:leagueId/roster', element: <TeamPage /> },
       { path: 'leagues/:leagueId/lineup', element: <LineupPage /> },
       { path: 'leagues/:leagueId/season', element: <SeasonPage /> },
+      { path: 'leagues/:leagueId/statistics', element: <StatisticsPage /> },
       { path: 'leagues/:leagueId/games/:gameId', element: <GameResultPage /> },
       { path: 'league/:section', element: <Navigate to='/leagues' replace /> },
       { path: 'team/:section', element: <Navigate to='/leagues' replace /> },

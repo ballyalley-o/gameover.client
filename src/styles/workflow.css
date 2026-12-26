@@ -1,8 +1,8 @@
 /* Account and league flows use the established GameOver palette and type. */
 .go-app,
 .go-entry {
-  color: var(--color-palette-white);
-  background: var(--color-palette-black);
+  color: var(--color-palette-text);
+  background: var(--color-palette-background);
 }
 .go-stack {
   display: grid;
@@ -75,7 +75,7 @@
   background: var(--color-palette-gray-700);
 }
 .go-sidebar .go-side-create {
-  color: var(--color-palette-white);
+  color: var(--color-palette-text);
   padding-top: 1rem;
   border-top: 1px solid var(--color-palette-gray-400);
 }
@@ -171,7 +171,7 @@
   padding: 0.65rem 1rem;
   border: 1px solid var(--color-palette-gray-400);
   background: var(--color-palette-surface);
-  color: var(--color-palette-white);
+  color: var(--color-palette-text);
   border-radius: var(--radius-xs, 2px);
   font: inherit;
   font-size: 0.9rem;
@@ -181,7 +181,7 @@
 .go-action.go-primary,
 .go-link-button {
   background: var(--color-palette-brand);
-  color: var(--color-palette-black);
+  color: var(--color-palette-white);
   border-color: var(--color-palette-brand);
 }
 .go-action:hover:not(:disabled),
@@ -245,12 +245,12 @@
   min-width: 0;
   min-height: 2.9rem;
   padding: 0.7rem 0.8rem;
-  color: var(--color-palette-white);
-  background: var(--color-palette-black);
+  color: var(--color-palette-text);
+  background: var(--color-palette-background);
   border: 1px solid var(--color-palette-gray-500);
   border-radius: var(--radius-xs, 2px);
   font: inherit;
-  color-scheme: dark;
+  color-scheme: light;
 }
 .go-form-row {
   display: grid;
@@ -419,7 +419,7 @@
   top: -5rem;
   z-index: 100;
   background: var(--color-palette-brand);
-  color: var(--color-palette-black);
+  color: var(--color-palette-white);
   padding: 0.75rem;
 }
 .go-skip:focus {
@@ -556,7 +556,7 @@
   border: 1px solid var(--color-palette-gray-400);
   border-radius: var(--radius-base);
   background: var(--color-palette-gray-700);
-  color: var(--color-palette-white);
+  color: var(--color-palette-text);
 }
 .go-player-dialog::backdrop {
   background: rgb(0 0 0 / 0.75);
@@ -576,7 +576,7 @@
   height: 2.75rem;
   font-size: 1.75rem;
   background: transparent;
-  color: var(--color-palette-white);
+  color: var(--color-palette-text);
   cursor: pointer;
 }
 .go-profile-header {
@@ -683,14 +683,14 @@
 @media (max-width: 480px) { .go-appearance-fields { grid-template-columns: 1fr; } }
 
 .go-lineup-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.go-lineup-total { display: block; font-size: 2rem; color: var(--color-primary, #ffcf11); }
+.go-lineup-total { display: block; font-size: 2rem; color: var(--color-palette-brand); }
 .go-lineup-starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; }
 .go-lineup-starter { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 .go-lineup-starter label, .go-lineup-bench-row label { display: grid; gap: .5rem; font-size: .85rem; }
-.go-lineup-starter select, .go-lineup-starter input, .go-lineup-bench-row input { width: 100%; min-width: 0; color: inherit; background: #101010; border: 1px solid #555; border-radius: 3px; padding: .75rem; font: inherit; }
+.go-lineup-starter select, .go-lineup-starter input, .go-lineup-bench-row input { width: 100%; min-width: 0; color: inherit; background: var(--color-palette-background); border: 1px solid var(--color-palette-gray-500); border-radius: 3px; padding: .75rem; font: inherit; }
 .go-lineup-player { display: flex; align-items: center; gap: .75rem; min-width: 0; }
 .go-lineup-player strong, .go-lineup-player small { display: block; overflow-wrap: anywhere; }
-.go-lineup-bench-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 64px; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #333; }
+.go-lineup-bench-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 64px; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--color-palette-gray-400); }
 .go-lineup-bench-row:last-child { border-bottom: 0; }
 .go-lineup-order { display: flex; gap: .75rem; }
 .go-lineup-order button { min-width: 24px; min-height: 44px; }
@@ -699,14 +699,14 @@
 
 .go-matchup { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 1.5rem; text-align: center; padding: 1rem 0; }
 .go-matchup strong { font-size: clamp(1.1rem, 2vw, 1.6rem); overflow-wrap: anywhere; }
-.go-matchup small { display: block; font-size: .8rem; color: #aaa; margin-top: .5rem; font-weight: normal; }
-.go-final-score strong > span { display: block; font-size: clamp(2.5rem, 7vw, 5rem); color: #ffcf11; margin: .75rem 0; }
-.go-my-team-row { background: #ffcf110a; }
+.go-matchup small { display: block; font-size: .8rem; color: var(--color-palette-text-secondary); margin-top: .5rem; font-weight: normal; }
+.go-final-score strong > span { display: block; font-size: clamp(2.5rem, 7vw, 5rem); color: var(--color-palette-brand); margin: .75rem 0; }
+.go-my-team-row { background: var(--color-palette-gray-600); }
 .go-round-select { display: flex; gap: .75rem; align-items: center; }
-.go-round-select select { color: inherit; font: inherit; background: #111; padding: .6rem; border: 1px solid #555; }
+.go-round-select select { color: inherit; font: inherit; background: var(--color-palette-background); padding: .6rem; border: 1px solid var(--color-palette-gray-500); }
 .go-box-score { white-space: nowrap; }
-.go-box-position { display: block; color: #aaa; font-weight: normal; }
-.go-box-score tfoot { border-top: 1px solid #555; font-weight: bold; }
+.go-box-position { display: block; color: var(--color-palette-text-secondary); font-weight: normal; }
+.go-box-score tfoot { border-top: 1px solid var(--color-palette-gray-500); font-weight: bold; }
 @media (max-width: 520px) { .go-matchup { gap: .75rem; } .go-matchup strong { font-size: 1.1rem; } }
 
 .go-box-scroll-hint { display: none; }
@@ -715,3 +715,8 @@
 .go-box-player { display:flex; align-items:center; gap:.65rem; }
 .go-box-player > span { width:2.25rem; height:2.25rem; }
 .go-player-portrait:has(.go-illustrated-avatar) { border-radius: 3px; }
+
+/* Keep status and navigation cues visible in the monochrome theme. */
+.go-error { border-left-width: 4px; border-left-style: double; }
+.go-primary-nav a.active, .go-sidebar > a.active { font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+.go-form input::placeholder { color: var(--color-palette-text-secondary); opacity: 1; }

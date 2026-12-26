@@ -47,6 +47,7 @@ export function LeagueNav({ id }: { id: string }) {
       <Link to={`/leagues/${id}/roster`}>Your roster</Link>
       <Link to={`/leagues/${id}/lineup`}>Your lineup</Link>
       <Link to={`/leagues/${id}/season`}>Schedule & standings</Link>
+      <Link to={`/leagues/${id}/statistics`}>Statistics & awards</Link>
       <Link to='/leagues'>All leagues</Link>
     </nav>
   )

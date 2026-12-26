@@ -3,8 +3,8 @@
 }
 .go-app:has(.ex-page) .app-shell {
   background:
-    repeating-linear-gradient(0deg, #080b200f 0 2px, #05062250 2px 4px),
-    radial-gradient(ellipse at 50% 0, #322270 0%, #111636 50%, #090b1d 95%);
+    repeating-linear-gradient(0deg, #5B5B5B0f 0 2px, #5B5B5B50 2px 4px),
+    radial-gradient(ellipse at 50% 0, #5B5B5B 0%, #5B5B5B 50%, #5B5B5B 95%);
 }
 .go-main:has(.ex-page) {
   max-width: 1300px;
@@ -12,14 +12,13 @@
   padding: clamp(14px, 2.5vw, 36px);
 }
 .ex-page {
-  --gold: #ffdb45;
-  --ice: #70f6ff;
-  --rim: #545c95;
+  --gold: #ECECEC;
+  --ice: #ECECEC;
+  --rim: #ACACAB;
   margin: auto;
-  color: #faf7e4;
+  color: #ECECEC;
   font:
-    bold 16px/1.3 'Iosevka Charon',
-    monospace;
+    bold 16px/1.3 var(--font-family-sans);
   container-type: inline-size;
 }
 .ex-title {
@@ -33,29 +32,29 @@
   height: 28px;
   transform: skewX(-15deg);
   background: linear-gradient(
-    #55f7ff 0 16%,
+    #D1D1D1 0 16%,
     transparent 16% 28%,
-    #7971ff 28% 45%,
+    #5B5B5B 28% 45%,
     transparent 45% 57%,
-    #ff55b2 57% 75%,
+    #5B5B5B 57% 75%,
     transparent 75% 87%,
-    #ffb036 87%
+    #ACACAB 87%
   );
 }
 .ex-title h1 {
   line-height: 1.05;
-  font-family: 'Arial Black', Arial, sans-serif;
+  font-family: var(--font-family-sans);
   text-align: center;
-  font-weight: 1000;
+  font-weight: 800;
   font-size: clamp(25px, 4.4cqw, 52px);
   transform: skewX(-12deg);
   text-transform: uppercase;
   letter-spacing: -0.04em;
-  color: #fff5c8;
+  color: #ECECEC;
   text-shadow:
-    0 3px #f99335,
-    0 6px #c7326f,
-    4px 8px #080921;
+    0 3px #ACACAB,
+    0 6px #5B5B5B,
+    4px 8px #5B5B5B;
 }
 .ex-layout {
   display: grid;
@@ -64,11 +63,11 @@
   align-items: start;
 }
 .ex-panel {
-  background: #141935;
+  background: #5B5B5B;
   border: 2px solid var(--rim);
   box-shadow:
-    0 0 0 3px #070920,
-    5px 6px #070920;
+    0 0 0 3px #5B5B5B,
+    5px 6px #5B5B5B;
   min-width: 0;
 }
 .ex-ribbon,
@@ -81,14 +80,14 @@
   gap: 8px;
 }
 .ex-ribbon {
-  color: #fff;
+  color: #ECECEC;
   min-height: 46px;
   padding: 6px 12px;
   background:
-    repeating-linear-gradient(135deg, transparent 0 8px, #ffffff09 8px 14px),
-    var(--club, #3e3991);
-  border-bottom: 3px solid var(--accent, #958aff);
-  text-shadow: 2px 2px #090e30;
+    repeating-linear-gradient(135deg, transparent 0 8px, #ECECEC09 8px 14px),
+    var(--club, #5B5B5B);
+  border-bottom: 3px solid var(--accent, #ACACAB);
+  text-shadow: 2px 2px #5B5B5B;
 }
 .ex-ribbon h2,
 .ex-ribbon h1,
@@ -103,13 +102,13 @@
 .ex-page > button {
   display: block;
   padding: 6px 10px;
-  background: #2a3059;
-  color: #f8f6ea;
+  background: #5B5B5B;
+  color: #ECECEC;
   font: inherit;
-  border: 2px solid #080b22;
+  border: 2px solid #5B5B5B;
   box-shadow:
-    inset 2px 2px #596497,
-    inset -2px -2px #191d44;
+    inset 2px 2px #5B5B5B,
+    inset -2px -2px #5B5B5B;
   cursor: pointer;
   border-radius: 0;
   min-width: 0;
@@ -117,8 +116,8 @@
 .ex-page :is(.ex-layout, .ex-result) select {
   width: 100%;
   padding: 8px 5px;
-  color: #fff;
-  background: #0a0f29;
+  color: #ECECEC;
+  background: #5B5B5B;
   box-shadow: inset 0 0 0 1px var(--rim);
   min-height: 42px;
 }
@@ -154,43 +153,42 @@
   align-items: center;
   justify-content: center;
   background:
-    repeating-linear-gradient(0deg, #07092066 0 1px, transparent 1px 4px),
-    linear-gradient(110deg, var(--club), #0e142f 72%);
-  border-block: 2px solid #090921;
+    repeating-linear-gradient(0deg, #5B5B5B66 0 1px, transparent 1px 4px),
+    linear-gradient(110deg, var(--club), #5B5B5B 72%);
+  border-block: 2px solid #5B5B5B;
   padding: 10px;
 }
 .ex-badge {
   width: min(45%, 150px);
   flex: none;
-  filter: drop-shadow(4px 5px #09092088);
+  filter: drop-shadow(4px 5px #5B5B5B88);
 }
 .ex-team strong {
   display: block;
   font:
-    bold clamp(24px, 3cqw, 36px)/1.1 'Courier New',
-    monospace;
+    bold clamp(24px, 3cqw, 36px)/1.1 var(--font-family-sans);
   letter-spacing: -0.06em;
 }
 .ex-team em {
   font-style: normal;
   color: var(--accent);
-  text-shadow: 1px 2px #070920;
+  text-shadow: 1px 2px #5B5B5B;
 }
 .ex-rating {
   color: var(--gold);
-  font: bold 32px/1.4 monospace;
+  font: bold 32px/1.4 var(--font-family-sans);
 }
 .ex-rating small {
   font-size: 16px;
 }
 .ex-team p {
-  color: #e2e2f9;
+  color: #ECECEC;
   font-size: 14px;
 }
 .ex-sub,
 .ex-bench {
   padding: 6px 14px;
-  background: #252950;
+  background: #5B5B5B;
 }
 .ex-sub h3,
 .ex-bench,
@@ -205,14 +203,14 @@
   align-items: center;
   grid-template-columns: 36px 28px minmax(0, 1fr) 30px;
   gap: 10px;
-  border-top: 1px solid #33395d;
+  border-top: 1px solid #5B5B5B;
 }
 .ex-player > span:first-child {
   width: 36px;
   height: 36px;
 }
 .ex-player small {
-  color: #b4bddf;
+  color: var(--color-palette-white);
 }
 .ex-player b {
   color: var(--gold);
@@ -220,7 +218,7 @@
 }
 .ex-out,
 .ex-out b {
-  color: #fa8898;
+  color: var(--color-palette-white);
 }
 .ex-page .ex-layout .ex-player select {
   font-size: 14px;
@@ -246,7 +244,7 @@
 .ex-settings label:not(.ex-check),
 .ex-settings legend {
   font-size: 15px;
-  color: #d6defe;
+  color: #ECECEC;
 }
 .ex-settings label select,
 .ex-length {
@@ -259,10 +257,10 @@
 }
 .ex-page .ex-layout .ex-length button[aria-pressed='true'] {
   background: var(--ice);
-  color: #0b1240;
+  color: #5B5B5B;
   box-shadow:
-    inset 2px 2px #ccffff,
-    inset -2px -2px #3596b9;
+    inset 2px 2px #ECECEC,
+    inset -2px -2px #ACACAB;
 }
 .ex-check {
   cursor: pointer;
@@ -281,7 +279,7 @@
 .ex-extra p,
 .ex-note {
   font-size: 14px;
-  color: #afb9de;
+  color: var(--color-palette-white);
   font-weight: 400;
 }
 .ex-note {
@@ -305,25 +303,25 @@
 }
 .ex-page :is(.ex-result, .ex-layout) .ex-actions .ex-primary {
   background: var(--gold);
-  color: #18152c;
+  color: #5B5B5B;
   min-height: 50px;
   font-size: 19px;
   box-shadow:
-    inset 3px 3px #fffbc2,
-    inset -3px -4px #e5821b;
+    inset 3px 3px #ECECEC,
+    inset -3px -4px #ACACAB;
 }
 .ex-match,
 .ex-history {
   gap: 6px;
-  background: #0d1132;
-  border: 2px solid #343d73;
+  background: #5B5B5B;
+  border: 2px solid #5B5B5B;
   padding: 12px;
 }
 .ex-match b {
   text-align: center;
-  color: white;
+  color: var(--color-palette-white);
   margin: 3px 0 10px;
-  font: bold 18px monospace;
+  font: bold 18px var(--font-family-sans);
 }
 .ex-match em {
   color: var(--gold);
@@ -333,10 +331,10 @@
 }
 .ex-history a {
   font-size: 14px;
-  color: #fcf7de;
+  color: #ECECEC;
   text-decoration: none;
   padding: 8px 0;
-  border-top: 1px solid #394473;
+  border-top: 1px solid #5B5B5B;
 }
 .ex-result {
   display: grid;
@@ -364,12 +362,12 @@
 .ex-final b {
   margin-top: auto;
   color: var(--gold);
-  font: bold clamp(32px, 6cqw, 62px) monospace;
+  font: bold clamp(32px, 6cqw, 62px) var(--font-family-sans);
 }
 .ex-result .go-panel {
   border-radius: 0;
   border: 2px solid var(--rim);
-  background: #141935;
+  background: #5B5B5B;
 }
 .ex-result .go-stack {
   gap: 12px;
@@ -424,7 +422,7 @@
     font-size: 15px;
   }
   .ex-roster-toggle span {
-    color: #ff94a4;
+    color: var(--color-palette-white);
     text-transform: uppercase;
   }
   .ex-roster.ex-folded {
