@@ -2,94 +2,94 @@
     "color": {
         "palette": {
             "brand": {
-                "value": "#FFCF11"
+                "value": "#5B5B5B"
             },
             "white": {
-                "value": "#F2EED8"
+                "value": "#ECECEC"
             },
             "black": {
-                "value": "#0E0E10"
+                "value": "#5B5B5B"
             },
             "background": {
-                "value": "#363636"
+                "value": "#ECECEC"
             },
             "foreground": {
-                "value": "#F2EED8"
+                "value": "#505050"
             },
             "surface": {
-                "value": "#3D3D3D"
+                "value": "#D1D1D1"
             },
             "surface-elevated": {
-                "value": "#444444"
+                "value": "#ECECEC"
             },
             "text": {
-                "value": "#F2EED8"
+                "value": "#505050"
             },
             "text-secondary": {
-                "value": "#9A9990"
+                "value": "#505050"
             },
             "blue": {
-                "value": "#387DFF"
+                "value": "#5B5B5B"
             },
             "dark-blue": {
-                "value": "#121926"
+                "value": "#5B5B5B"
             },
             "darker-blue": {
-                "value": "#323948"
+                "value": "#5B5B5B"
             },
             "accent": {
-                "value": "#FFCF11"
+                "value": "#5B5B5B"
             },
             "success": {
-                "value": "#C3FF00"
+                "value": "#5B5B5B"
             },
             "success-hover": {
-                "value": "#89B300"
+                "value": "#5B5B5B"
             },
             "warning": {
-                "value": "#FFAC11"
+                "value": "#5B5B5B"
             },
             "error": {
-                "value": "#E82818"
+                "value": "#5B5B5B"
             },
             "red": {
-                "value": "#F10010"
+                "value": "#5B5B5B"
             },
             "dark-red": {
-                "value": "#C50000"
+                "value": "#5B5B5B"
             },
             "darker-red": {
-                "value": "#8E0404"
+                "value": "#5B5B5B"
             },
             "gray-100": {
-                "value": "#F3F4F6"
+                "value": "#ECECEC"
             },
             "gray-300": {
-                "value": "#D1D5DB"
+                "value": "#505050"
             },
             "gray-400": {
-                "value": "#2D2D2D"
+                "value": "#ACACAB"
             },
             "gray-500": {
-                "value": "#979797"
+                "value": "#5B5B5B"
             },
             "gray-600": {
-                "value": "#1B1B1B"
+                "value": "#C4C4C3"
             },
             "gray-700": {
-                "value": "#141414"
+                "value": "#D1D1D1"
             }
         },
         "interaction": {
             "hover": {
-                "1" : {
+                "1": {
                     "bg": {
-                        "value": "#A38300"
+                        "value": "{color.palette.gray-600}"
                     }
                 },
                 "2": {
                     "bg": {
-                        "value": "#F2EED81A"
+                        "value": "{color.palette.gray-600}"
                     }
                 }
             },
@@ -99,7 +99,7 @@
                         "value": "{color.palette.success}"
                     },
                     "fg": {
-                        "value": "{color.palette.black}"
+                        "value": "{color.palette.white}"
                     }
                 }
             }
@@ -107,10 +107,10 @@
         "role": {
             "background": {
                 "light": {
-                    "value": "{color.palette.surface}"
+                    "value": "{color.palette.background}"
                 },
                 "dark": {
-                    "value": "{color.palette.gray-700}"
+                    "value": "{color.palette.background}"
                 }
             },
             "foreground": {
@@ -131,10 +131,10 @@
             },
             "border": {
                 "light": {
-                    "value": "{color.palette.gray-300}"
+                    "value": "{color.palette.gray-400}"
                 },
                 "dark": {
-                    "value": "{color.palette.gray-700}"
+                    "value": "{color.palette.gray-400}"
                 }
             }
         },
@@ -142,15 +142,15 @@
             "default": {
                 "bg": {
                     "light": {
-                        "value": "{color.palette.white}"
+                        "value": "{color.palette.brand}"
                     },
                     "dark": {
-                        "value": "{color.palette.dark-blue}"
+                        "value": "{color.palette.brand}"
                     }
                 },
                 "fg": {
                     "light": {
-                        "value": "{color.palette.dark-blue}"
+                        "value": "{color.palette.white}"
                     },
                     "dark": {
                         "value": "{color.palette.white}"
@@ -158,25 +158,25 @@
                 },
                 "border": {
                     "light": {
-                        "value": "{color.palette.gray-300}"
+                        "value": "{color.palette.brand}"
                     },
                     "dark": {
-                        "value": "{color.palette.gray-700}"
+                        "value": "{color.palette.brand}"
                     }
                 }
             },
             "destructive": {
                 "bg": {
                     "light": {
-                        "value": "{color.palette.error}"
+                        "value": "{color.palette.brand}"
                     },
                     "dark": {
-                        "value": "{color.palette.red}"
+                        "value": "{color.palette.brand}"
                     }
                 },
                 "fg": {
                     "light": {
-                        "value": "{color.palette.dark-blue}"
+                        "value": "{color.palette.white}"
                     },
                     "dark": {
                         "value": "{color.palette.white}"
@@ -184,10 +184,10 @@
                 },
                 "border": {
                     "light": {
-                        "value": "{color.palette.error}"
+                        "value": "{color.palette.brand}"
                     },
                     "dark": {
-                        "value": "{color.palette.dark-red}"
+                        "value": "{color.palette.brand}"
                     }
                 }
             }
@@ -218,7 +218,6 @@
             "value": "16px",
             "type": "dimension"
         },
-
         "4xl": {
             "value": "32px",
             "type": "dimension"
@@ -291,10 +290,10 @@
         "1": {
             "bg": {
                 "light": {
-                    "value": "{color.role.background.light}"
+                    "value": "{color.palette.surface}"
                 },
                 "dark": {
-                    "value": "{color.role.background.dark}"
+                    "value": "{color.palette.surface}"
                 }
             },
             "fg": {
@@ -320,10 +319,10 @@
         "2": {
             "bg": {
                 "light": {
-                    "value": "{color.palette.gray-100}"
+                    "value": "{color.palette.gray-600}"
                 },
                 "dark": {
-                    "value": "#0F172A"
+                    "value": "{color.palette.gray-600}"
                 }
             },
             "fg": {
@@ -349,10 +348,10 @@
         "3": {
             "bg": {
                 "light": {
-                    "value": "#E9EEF5"
+                    "value": "{color.palette.white}"
                 },
                 "dark": {
-                    "value": "#0B1220"
+                    "value": "{color.palette.white}"
                 }
             },
             "fg": {
@@ -379,7 +378,7 @@
     "font": {
         "family": {
             "sans": {
-                "value": "\"Iosevka Charon\", Arial, sans-serif"
+                "value": "\"Merriweather Sans\", Arial, sans-serif"
             }
         },
         "size": {
@@ -461,15 +460,27 @@
             }
         },
         "sidebar": {
-            "padding-block" : { "value": "{space.md}" },
-            "padding-inline": { "value": "{space.lg}" },
-            "item"          : {
-                "padding-block" : { "value": "{space.xs}" },
-                "padding-inline": { "value": "{space.lg}" }
+            "padding-block": {
+                "value": "{space.md}"
+            },
+            "padding-inline": {
+                "value": "{space.lg}"
+            },
+            "item": {
+                "padding-block": {
+                    "value": "{space.xs}"
+                },
+                "padding-inline": {
+                    "value": "{space.lg}"
+                }
             },
             "section": {
-                "button-padding-block" : { "value": "{space.xs}" },
-                "button-padding-inline": { "value": "{space.md}" }
+                "button-padding-block": {
+                    "value": "{space.xs}"
+                },
+                "button-padding-inline": {
+                    "value": "{space.md}"
+                }
             }
         },
         "card": {
@@ -480,9 +491,7 @@
         },
         "nav": {
             "sidebar": {
-                "button": {
-
-                }
+                "button": {}
             }
         }
     }
