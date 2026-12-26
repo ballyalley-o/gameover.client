@@ -78,6 +78,24 @@
             },
             "gray-700": {
                 "value": "#D1D1D1"
+            },
+            "gundam-yellow": {
+                "value": "#F5C400"
+            },
+            "gundam-yellow-hover": {
+                "value": "#E6A100"
+            },
+            "public-chip": {
+                "value": "#F5C400"
+            },
+            "private-chip": {
+                "value": "#DCAE00"
+            },
+            "text-on-yellow": {
+                "value": "#171717"
+            },
+            "yellow-text": {
+                "value": "#8A6D00"
             }
         },
         "interaction": {

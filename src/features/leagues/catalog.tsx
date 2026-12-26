@@ -109,7 +109,7 @@ export default function LeagueCatalog({
           {joined.map((league) => (
             <article className='go-panel' key={league.id}>
               <div className='go-card-top'>
-                <span className='go-badge'>
+                <span className={`go-badge go-badge-${league.isPrivate ? 'private' : 'public'}`}>
                   {league.isPrivate ? 'Private' : 'Public'}
                 </span>
                 <span className='go-muted'>
@@ -217,7 +217,7 @@ export default function LeagueCatalog({
                   Number(league.memberCount || 0) >= league.maxUser)
               return (
                 <article className='go-panel' key={league.id}>
-                  <span className='go-badge'>Public</span>
+                  <span className='go-badge go-badge-public'>Public</span>
                   <h3>{league.name}</h3>
                   <p className='go-muted'>
                     {Number(league.memberCount || 0)}

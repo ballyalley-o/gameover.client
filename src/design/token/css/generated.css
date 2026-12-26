@@ -29,6 +29,12 @@
   --color-palette-gray-500: #5B5B5B;
   --color-palette-gray-600: #C4C4C3;
   --color-palette-gray-700: #D1D1D1;
+  --color-palette-gundam-yellow: #F5C400;
+  --color-palette-gundam-yellow-hover: #E6A100;
+  --color-palette-public-chip: #F5C400;
+  --color-palette-private-chip: #DCAE00;
+  --color-palette-text-on-yellow: #171717;
+  --color-palette-yellow-text: #8A6D00;
   --radius-base: 8px;
   --radius-xs: 2px;
   --radius-sm: 4px;

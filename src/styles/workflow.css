@@ -151,8 +151,11 @@
   border-radius: 2rem;
   padding: 0.3rem 0.65rem;
   font-size: 0.75rem;
-  color: var(--color-palette-gray-300);
+  color: var(--color-palette-text);
+  font-weight: 700;
 }
+.go-badge { border-color: var(--color-palette-gundam-yellow); background: var(--color-palette-gundam-yellow); color: var(--color-palette-text-on-yellow); }
+.go-badge-private { background: var(--color-palette-private-chip); border-color: var(--color-palette-private-chip); }
 .go-actions {
   display: flex;
   align-items: center;
@@ -178,11 +181,12 @@
   text-decoration: none;
   cursor: pointer;
 }
+.go-action.button,
 .go-action.go-primary,
 .go-link-button {
-  background: var(--color-palette-brand);
-  color: var(--color-palette-white);
-  border-color: var(--color-palette-brand);
+  background: var(--color-palette-gundam-yellow);
+  color: var(--color-palette-text-on-yellow);
+  border-color: var(--color-palette-gundam-yellow);
 }
 .go-action:hover:not(:disabled),
 .go-link-button:hover {
@@ -720,3 +724,10 @@
 .go-error { border-left-width: 4px; border-left-style: double; }
 .go-primary-nav a.active, .go-sidebar > a.active { font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
 .go-form input::placeholder { color: var(--color-palette-text-secondary); opacity: 1; }
+
+.go-action.button:hover:not(:disabled), .go-link-button:hover { background: var(--color-palette-gundam-yellow-hover); border-color: var(--color-palette-gundam-yellow-hover); filter: none; }
+.go-text-button, .go-inline-link, .go-primary-nav a.active, .go-sidebar > a.active { color: var(--color-palette-yellow-text); }
+.go-form input:focus-visible, .go-form select:focus-visible, .go-action:focus-visible, .go-text-button:focus-visible, .go-inline-link:focus-visible { outline-color: var(--color-palette-brand); }
+
+.go-badge-public { background: var(--color-palette-public-chip); border-color: var(--color-palette-public-chip); color: var(--color-palette-text-on-yellow); }
+.go-badge-private { background: var(--color-palette-private-chip); border-color: var(--color-palette-private-chip); color: var(--color-palette-text-on-yellow); }
